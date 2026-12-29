@@ -17,6 +17,23 @@ states its inputs, the method and the keys of the result file.
 | Table 10 (map row); SI S6 | `antipsi_required_by_chain_size.py` | kink free energy required with the syn and kink conformations of the GFN2-xTB map | printed |
 | SI S5 | `syn_anti_two_factor.py` | exchange of kink populations by direct reweighting, rigid residues | `syn_anti_two_factor.json` |
 
+## Additional analyses
+
+| script | what it computes | output |
+|---|---|---|
+| `convergence.py` | convergence of the anti-ψ population: cumulative average, halves, block and replica standard errors, split R-hat | `results/convergence.json` |
+| `neighbours.py` | correlations between linkages i and i+k (k = 1 to 4) | `results/neighbours.json` |
+| `chain24_tests.py` | 24-residue runs: linkage statistics, C_m of internal segments, C_23 from the independent-linkage expression | `results/chain24_tests.json`, `figures/chain24_segments.pdf` |
+| `fes_maps.py` | (φ, ψ) free-energy maps from the simulation populations | `figures/fes_phi_psi_md.pdf` |
+| `syn_width_test.py` | required anti-ψ free energy with the syn widths of the GFN2-xTB map scaled to the simulated widths | `results/syn_width_test.json` |
+| `share_of_difference.py` | share of the force-field difference in ln C∞ due to the anti-ψ population, one factor changed at a time | `results/share_of_difference.json` |
+| `puckering.py` (needs trajectories) | Cremer–Pople puckering of every ring | `results/puckering.json` |
+| `ring_flip_effect.py` (needs trajectories) | effect of rings outside the 4C1 chair on C∞ and C_N | `results/ring_flip_effect.json` |
+
+`results/chain24.json` holds, for each 24-residue run, C_23 from the end-to-end distance (whole run, halves, 10 ns
+block standard error) and the anti-ψ population. `common.py` is the data loader of these scripts. The two scripts
+that need trajectories are not runnable from this repository alone; see the docstring of `puckering.py`.
+
 Helper modules: `rigid_residue.py` (rotation and virtual bond of the rigid residue geometry as a function of
 (φ, ψ); its 1-degree table is `rigid_RV_grid_1deg.npz`), `xtb_map.py` (the GFN2-xTB map as a distribution of
 linkages).

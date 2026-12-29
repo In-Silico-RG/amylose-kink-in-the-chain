@@ -1,0 +1,9 @@
+source leaprc.GLYCAM_06j-1
+source leaprc.water.tip3p
+m = loadpdb sc24_start_vac.pdb
+saveamberparm m sc24_vac.prmtop sc24_vac.inpcrd
+savepdb m sc24_vac.pdb
+solvateBox m TIP3PBOX 12.0 iso
+saveamberparm m sc24.prmtop sc24.inpcrd
+savepdb m sc24.pdb
+quit

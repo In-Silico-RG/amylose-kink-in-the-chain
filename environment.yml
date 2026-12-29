@@ -7,5 +7,7 @@ dependencies:
   - numpy=2.3
   - scipy=1.16
   - scikit-learn=1.7
+  - matplotlib     # figures
+  - mdanalysis     # only for the scripts that read trajectories
   - rdkit          # only for xtb/validate_frames.py (2026.03 was used)
 # Other programs: GROMACS 2026.1, xtb 6.7.1, AmberTools with ParmEd

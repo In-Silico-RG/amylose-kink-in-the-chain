@@ -9,17 +9,17 @@ Data, inputs and code for
 The paper asks whether the anti-ψ conformation of the α(1→4) glycosidic linkage (the kink) is what makes the
 carbohydrate force fields CHARMM36 and GLYCAM06 differ by a factor of three in the unperturbed dimensions of
 amylose, and what its free energy is. It combines explicit-solvent molecular dynamics of chains of 6, 12 and 18
-glucose residues, a Gaussian-mixture model of the linkage statistics, rotational-isomeric-state theory and a
+glucose residues (plus one 24-residue run per force field), a Gaussian-mixture model of the linkage statistics, rotational-isomeric-state theory and a
 GFN2-xTB conformational map of methyl β-maltoside.
 
 ## Contents
 
 | folder | contents |
 |---|---|
-| [`data/linkages/`](data/linkages) | for each of the 30 simulations, the glycosidic torsions φ and ψ, the rotation between consecutive residues and the virtual bond, for every linkage of every stored frame |
+| [`data/linkages/`](data/linkages) | for each of the 30 simulations and the two 24-residue runs, the glycosidic torsions φ and ψ, the rotation between consecutive residues and the virtual bond, for every linkage of every stored frame |
 | [`md/`](md) | everything needed to run the simulations: topologies, starting structures, run parameters, job scripts, and how the GLYCAM06 systems were built |
 | [`model/`](model) | the Gaussian-mixture model of the linkage statistics: explanation, code and an example |
-| [`analysis/`](analysis) | one script per table of the paper, with the result files they write |
+| [`analysis/`](analysis) | the analysis scripts, with the result files they write |
 | [`xtb/`](xtb) | the GFN2-xTB scan of methyl β-maltoside: starting structure, inputs, every optimised structure, the validation and the final map |
 
 Each folder has its own README.
@@ -27,7 +27,8 @@ Each folder has its own README.
 ## Linkage data
 
 `data/linkages/SC{6,12,18}_r{2,4,6,8,10}.npz` are the CHARMM36 replicas and
-`data/linkages/GLY{6,12,18}_r{1,2,3,4,5}.npz` the GLYCAM06 replicas. Each file holds, for `F` frames (one every
+`data/linkages/GLY{6,12,18}_r{1,2,3,4,5}.npz` the GLYCAM06 replicas; `SC24_long.npz` (CHARMM36) and `GLY24_r1.npz`
+(GLYCAM06) are the 24-residue runs (one of 100 ns each). Each file holds, for `F` frames (one every
 10 ps, 100 ns) and `L` linkages (residues − 1):
 
 | array | shape | content |
@@ -43,8 +44,8 @@ A linkage is counted as anti-ψ when |ψ + 117.8°| > 90° (angles wrapped to ±
 ## Software
 
 GROMACS 2026.1 (simulations), AmberTools with ParmEd (construction of the GLYCAM06 systems), xtb 6.7.1
-(semiempirical map), Python 3 with NumPy, SciPy and scikit-learn (analysis and model), and RDKit (validation of
-the scan structures). The versions used are listed in `environment.yml`.
+(semiempirical map), Python 3 with NumPy, SciPy and scikit-learn (analysis and model), RDKit (validation of
+the scan structures), Matplotlib (figures) and MDAnalysis (scripts that read trajectories). The versions used are listed in `environment.yml`.
 
 ## Trajectories
 
